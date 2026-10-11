@@ -9,6 +9,7 @@ OpenIRD は、ネットワーク接続型のチューナー機器のための、
   - [BMMPX1301](BMMPX1301)（POE-BR100-YB1）
   - [SB-TV02-WFPL](SB‐TV02‐WFPL)
   - [SB-TV06-WRIP](SB‐TV06‐WRIP)（POE-BR310L-SB1）
+  - [SB-TV04-WRIP](SB‐TV04‐WRIP)
 
 ## Wiki とリポジトリの分担
 
