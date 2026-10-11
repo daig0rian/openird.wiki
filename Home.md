@@ -7,8 +7,8 @@ OpenIRD は、ネットワーク接続型のチューナー機器のための、
 - **[対応機種](Supported-Devices)** — 機種ごとの対応状況の一覧
 - 機種ごとのページ
   - [BMMPX1301](BMMPX1301)（POE-BR100-YB1）
-  - [SB-TV02-WFPL](SB-TV02-WFPL)
-  - [SB-TV06-WRIP](SB-TV06-WRIP)（POE-BR310L-SB1）
+  - [SB-TV02-WFPL](SB‐TV02‐WFPL)
+  - [SB-TV06-WRIP](SB‐TV06‐WRIP)（POE-BR310L-SB1）
 
 ## Wiki とリポジトリの分担
 
