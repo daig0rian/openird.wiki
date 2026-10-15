@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|
 | [BMMPX1301](BMMPX1301)（POE-BR100-YB1） | `emma3sep_softbank_poe-br100-yb1` | Renesas EMMA3SEP（MIPS32 ビッグエンディアン）/ Linux 2.6.27.39 | 動作 | 地上デジタル（ISDB-T） | `v26.10-rc3` | 2026-10-13 |
 | [SB-TV02-WFPL](SB‐TV02‐WFPL) | `mb86h61_softbank_sb-tv02-wfpl` | Fujitsu MB86H61（ARM1176）/ Linux 2.6.31.6-rt19 | 動作 | 提供できない | リリース前のツリー | 2026-09-17 |
-| [SB-TV06-WRIP](SB‐TV06‐WRIP)（POE-BR310L-SB1） | まだ無い | Renesas EMMA3SEP / Linux 2.6.27.39 | 未対応 | 未対応 | — | 2026-09-26（導入経路だけ） |
+| [SB-TV06-WRIP](SB‐TV06‐WRIP)（POE-BR310L-SB1） | まだ無い | Renesas EMMA3SEP / Linux 2.6.27.39 | 未対応 | 未対応（観察は済み） | — | 2026-10-15（受信とカードスロットの観察まで） |
 | [SB-TV04-WRIP](SB‐TV04‐WRIP) | まだ無い | Renesas EMMA3SEP / Linux 2.6.27 系 | 未対応 | 未対応 | — | 2026-10-01（部品の同定だけ） |
 
 ## 列の読み方

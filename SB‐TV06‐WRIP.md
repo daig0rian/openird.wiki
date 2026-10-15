@@ -1,12 +1,12 @@
-地上・BS・CS の 3 波に対応した、録画機能付きのネットワークチューナーです。基板側の型番は POE-BR310L-SB1。**OpenIRD のイメージはまだありません。** 調査の段階です。
+地上・BS・CS の 3 波に対応した、録画機能付きのネットワークチューナーです。基板側の型番は POE-BR310L-SB1。**OpenIRD のイメージはまだありません。** 受信とカードスロットの観察は済み、実装はこれからです。
 
 | | |
 |---|---|
 | ビルド名（`BOARD`） | まだ無い |
 | SoC | Renesas EMMA3SEP（[BMMPX1301](BMMPX1301) と同じ） |
 | メモリ / フラッシュ | DDR3 256MB / NAND 128MB（BMMPX1301 と同じ部品） |
-| 復調 | Toshiba TC90532XBG |
-| チューナ | MaxLinear MxL601RF（地上）・MxL135RF、Philips TDA8263HN（衛星） |
+| 復調 | Toshiba TC90532XBG（地上と衛星の 2 系統） |
+| チューナ | MaxLinear MxL601RF（地上）、Philips TDA8263HN（衛星） |
 | その他 | Fujitsu MB86H58A（トランスコーダ）、Realtek RTL8192DU（Wi-Fi）、B-CAS カードスロット、USB ホスト 1 口 |
 | カーネル | Linux 2.6.27.39（純正） |
 | ブートローダ | 純正の U-Boot（対話の入力は実行がロックされている） |
@@ -16,17 +16,19 @@
 | 項目 | 状態 | 確かめた内容 | 日付 |
 |---|---|---|---|
 | 導入経路 | 確認済み | 純正の更新機構（UPnP）で自作のコンテナを書き込み、再起動後に起動することを確認。書き込みの仕組みと区画の配置は BMMPX1301 と同じ | 2026-09-26 |
-| カーネル | 未対応 | この機種の板サポートは、公開されている GPL ソースに入っていない | — |
+| カーネル | 未対応 | この機種の名前は、公開されている GPL ソースに入っていない。ソースの中で機種名を見ているのは USB の電源の設定だけで、受信の経路には関わらない見込み。GPL から作ったカーネルがこの機種で起動するかは、まだ試していない | 2026-10-12 |
 | ユーザランド | 未対応 | — | — |
-| チューナー | 未対応 | — | — |
+| チューナー | 未対応（観察は済み） | 純正のアプリを止めた状態で、仕様から書いた選局と自前のコマンドだけで、スクランブルされたままの TS を取り出せた。地上 3 波と BS の 2 つの TS は、別の受信機で同時に受けた TS と全数一致。CS は試作の取り出し方では処理が追いつかず、一部を取りこぼした | 2026-10-12 |
+| カードスロット | 未対応（観察は済み） | 純正のカーネルモジュールを外した状態で、カードのリセット・応答（ATR）の受け取り・コマンドの往復・抜き挿しの検出までを確認（B-CAS ではないカードで） | 2026-10-15 |
 
 ## 見通し
 
-- **BMMPX1301 の成果を多く使い回せる見込みです。** SoC・NAND・AV の構成が同じです。
-- **復調器が違います。** MXL683 ではなく TC90532 で、BMMPX1301 で必要だった復調器へのファームウェア転送がありません。TC90532 は Linux の mainline（`tc90522.c`）に参照があります。
-- **板サポートが GPL に入っていない**ので、カーネルの立ち上げには BMMPX1301 より手間がかかります。
-- **B-CAS カードスロットがあります。** OpenIRD はスクランブル解除を扱いません（[CONTRIBUTING.md](https://github.com/daig0rian/openird/blob/main/CONTRIBUTING.md) §0）。
+- **受信の後段は BMMPX1301 と同じです。** AV 処理を受け持つサブ CPU のファームウェアがバイト単位で同じで、TS の取り出し方も同じなので、BMMPX1301 のチューナードライバのうち、この部分はそのまま使えます。
+- **違うのはフロントエンドです。** 復調器は TC90532 で、BMMPX1301 で必要だった復調器へのファームウェア転送がありません。手順は Linux の mainline（`tc90522.c`・`tda826x.c`）と対応します。電源は SoC の GPIO で入れます。
+- **BS・CS のアンテナへの電源は、この機種からは供給できません**（製品のガイドに明記。端子の電圧も 0 V でした）。電源の要るアンテナは、別に電源を用意してください。
+- **カーネルを試すには、カーネルの区画を書く必要があります。** 起動しなかったときに純正の更新機構では戻せず、ブートローダもロックされているので、試す前に戻し方を決めます。
+- **カードスロットは、カードとの読み書きの経路として扱います**（PC/SC のリーダと同じ範囲）。OpenIRD はスクランブル解除を扱いません（[CONTRIBUTING.md](https://github.com/daig0rian/openird/blob/main/CONTRIBUTING.md) §0）。
 
 ## 関連する文書
 
-- 仕様: [立ち上げと導入経路](https://github.com/daig0rian/openird/blob/main/docs/specs/sb-tv06-wrip-bringup.md)・[信号経路の俯瞰](https://github.com/daig0rian/openird/blob/main/docs/specs/sb-tv06-wrip-signal-flow.md)
+- 仕様: [立ち上げと導入経路](https://github.com/daig0rian/openird/blob/main/docs/specs/sb-tv06-wrip-bringup.md)・[信号経路の俯瞰](https://github.com/daig0rian/openird/blob/main/docs/specs/sb-tv06-wrip-signal-flow.md)・[フロントエンド](https://github.com/daig0rian/openird/blob/main/docs/specs/sb-tv06-wrip-frontend.md)・[カードスロット](https://github.com/daig0rian/openird/blob/main/docs/specs/sb-tv06-wrip-card-slot.md)
